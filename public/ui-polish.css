@@ -1,0 +1,52 @@
+/* Polesan tampilan Chat, Status, dan Grup. Dimuat terakhir; hanya memakai token style.css.
+   Hapus <link> di index.html untuk kembali ke tampilan lama. */
+
+/* Daftar chat */
+#chatList { gap: 2px; }
+.chat-item { border-radius: var(--radius-lg); }
+.chat-item .avatar { width: 50px; height: 50px; flex-shrink: 0; }
+.chat-item-body { gap: 5px; }
+.chat-item.active { background: var(--accent-soft); }
+.chat-item.has-unread .chat-item-preview { color: var(--text); font-weight: 500; }
+.filter-pills .filter-pill { border-radius: var(--radius-full); padding-block: 6px; }
+
+/* Percakapan */
+.conv-header { min-height: 64px; box-shadow: var(--shadow-sm); position: relative; z-index: 2; }
+.messages-list { max-width: 900px; }
+.msg-row { max-width: min(72%, 600px); }
+.msg-row.grp-start, .msg-row.grp-mid { margin-bottom: -1px; }
+.msg-row.grp-end, .msg-row.grp-single { margin-bottom: var(--sp-2); }
+.msg-bubble { padding: 8px 12px; line-height: 1.45; }
+.msg-row.in .msg-bubble:not(.sticker-bubble):not(.emoji-only) { border: 1px solid var(--border); }
+.msg-quoted { border-radius: var(--radius-sm); margin-bottom: 6px; }
+.msg-sender-avatar { width: 26px; height: 26px; }
+.msg-system-pill { box-shadow: var(--shadow-sm); border-color: transparent; }
+.reaction-chip { height: 26px; }
+.composer-pill { min-height: 50px; padding: 6px 10px; border-radius: 26px; border-color: var(--border); }
+
+/* Status */
+.my-status-row { margin: var(--sp-2) var(--sp-3); padding: var(--sp-3); background: var(--bg-elevated); border-radius: var(--radius-lg); }
+#statusList { padding-inline: var(--sp-3); gap: 4px; }
+#statusList .section-label { padding-inline: var(--sp-2); }
+.status-list-item { min-height: 76px; border-radius: var(--radius-lg); }
+.status-list-item.status-item-selected { background: var(--accent-soft); }
+.status-list-item .status-ring { padding: 2px; border-width: 3px; }
+
+/* Drawer info grup / kontak */
+.group-drawer-body { background: var(--bg-canvas); gap: var(--sp-3); }
+.group-hero { padding-top: var(--sp-8); }
+.group-hero .avatar { box-shadow: 0 0 0 4px var(--bg-elevated); }
+.group-drawer .group-section { background: var(--bg-surface); margin-inline: var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.member-item { min-height: 60px; gap: var(--sp-3); }
+.member-item + .member-item { border-top: 1px solid var(--border); border-radius: 0; }
+.member-admin-badge { padding: 3px 10px; }
+
+@media (max-width: 760px) {
+  .msg-row { max-width: 88%; }
+  .group-drawer .group-section { margin-inline: var(--sp-2); }
+}
+
+/* Pratinjau stiker saat ditahan */
+.sticker-peek { position: fixed; inset: 0; z-index: var(--z-fullscreen); display: grid; place-items: center; background: var(--scrim); pointer-events: none; }
+.sticker-peek img { width: min(360px, 70vw, 70vh); height: min(360px, 70vw, 70vh); object-fit: contain; }
+.msg-sticker, .stk-pick-item img, .stk-card img { user-select: none; -webkit-user-drag: none; }

@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp-lite",
+  "version": "1.0.0",
+  "description": "Lightweight multi-account WhatsApp Desktop (.exe) powered by Baileys & Edge WebView2",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "build:exe": "powershell -ExecutionPolicy Bypass -File desktop/build-exe.ps1"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.2.1",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

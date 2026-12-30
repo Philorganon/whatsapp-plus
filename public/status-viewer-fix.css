@@ -1,0 +1,1170 @@
+#statusViewerOverlay {
+  --sv-stage-width: min(460px, calc((100dvh - 154px) * .5625), calc(100vw - 180px));
+  --sv-line: rgba(255, 255, 255, .12);
+  --sv-muted: rgba(235, 244, 247, .68);
+  --sv-green: #35d69a;
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 24px 16px;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  color: #f5f8f9;
+}
+
+#statusViewerOverlay.hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#statusViewerOverlay:not(.hidden) {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#statusViewerOverlay .status-fs-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -80px;
+  background-color: #0d1918;
+  background-size: cover;
+  background-position: center;
+  filter: blur(62px) saturate(1.3) brightness(.48);
+  transform: scale(1.14);
+}
+
+#statusViewerOverlay::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(31, 65, 56, .18), transparent 48%),
+    linear-gradient(180deg, rgba(3, 8, 10, .45), rgba(3, 8, 10, .7));
+}
+
+#statusViewerOverlay .status-fs-vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 28%, rgba(0, 0, 0, .24) 100%);
+}
+
+#statusViewerOverlay .status-fs-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+#statusViewerOverlay .status-fs-stage {
+  position: relative;
+  flex: 0 1 auto;
+  width: var(--sv-stage-width);
+  height: min(820px, calc(100dvh - 154px));
+  min-width: 250px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 26px;
+  background: #090f12;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .52), 0 0 0 1px rgba(255, 255, 255, .025);
+  isolation: isolate;
+}
+
+#statusViewerOverlay .status-fs-stage.is-landscape {
+  width: min(820px, calc(100vw - 180px));
+  height: min(520px, calc(100dvh - 154px));
+  aspect-ratio: 16 / 9;
+}
+
+#statusViewerOverlay .status-fs-top {
+  position: absolute;
+  z-index: 12;
+  inset: 0 0 auto;
+  padding: 12px 13px 18px;
+  background: linear-gradient(180deg, rgba(3, 8, 10, .88), rgba(3, 8, 10, .42) 72%, transparent);
+  pointer-events: none;
+}
+
+#statusViewerOverlay .status-progress-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  height: 3px;
+  margin-bottom: 13px;
+}
+
+#statusViewerOverlay .status-seg {
+  position: relative;
+  flex: 1 1 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .3);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#statusViewerOverlay .status-seg.seen {
+  background: rgba(255, 255, 255, .92);
+}
+
+#statusViewerOverlay .status-seg-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+#statusViewerOverlay .status-fs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 46px;
+}
+
+#statusViewerOverlay .status-fs-author {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#statusViewerOverlay .status-fs-avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .24);
+}
+
+#statusViewerOverlay .status-fs-author-meta {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+#statusViewerOverlay .status-fs-name-row,
+#statusViewerOverlay .status-fs-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+#statusViewerOverlay .status-fs-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#statusViewerOverlay .status-fs-counter {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, .72);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#statusViewerOverlay .status-fs-time {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, .7);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#statusViewerOverlay .status-fs-paused-pill {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+#statusViewerOverlay .status-fs-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+#statusViewerOverlay .status-fs-controls button,
+#statusViewerOverlay .status-fs-corner,
+#statusViewerOverlay .status-fs-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+  background: rgba(10, 18, 21, .48);
+  color: #fff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background .18s ease, transform .18s ease, border-color .18s ease;
+}
+
+#statusViewerOverlay .status-fs-controls button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+#statusViewerOverlay .status-fs-controls button:hover,
+#statusViewerOverlay .status-fs-corner:hover,
+#statusViewerOverlay .status-fs-nav:hover {
+  border-color: rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .17);
+}
+
+#statusViewerOverlay .status-fs-controls button:active,
+#statusViewerOverlay .status-fs-corner:active,
+#statusViewerOverlay .status-fs-nav:active {
+  transform: scale(.94);
+}
+
+#statusViewerOverlay .status-fs-media {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #080d10;
+}
+
+#statusViewerOverlay .status-fs-media img,
+#statusViewerOverlay .status-fs-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080d10;
+}
+
+#statusViewerOverlay .status-fs-media:empty::before {
+  content: "Konten status belum tersedia";
+  display: grid;
+  place-items: center;
+  width: min(78%, 300px);
+  min-height: 112px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .055);
+  color: rgba(245, 249, 250, .72);
+  font-size: 13px;
+  text-align: center;
+}
+
+#statusViewerOverlay .status-text-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(28px, 7%, 64px);
+  overflow: auto;
+  color: #fff;
+  font-size: clamp(23px, 3.2vw, 34px);
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .14);
+}
+
+#statusViewerOverlay .status-text-card.is-medium {
+  font-size: clamp(20px, 2.8vw, 29px);
+}
+
+#statusViewerOverlay .status-text-card.is-long {
+  font-size: clamp(17px, 2.1vw, 23px);
+  font-weight: 650;
+}
+
+#statusViewerOverlay .status-fs-video-time {
+  position: absolute;
+  z-index: 9;
+  top: 76px;
+  right: 12px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 99px;
+  background: rgba(4, 9, 11, .62);
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(12px);
+}
+
+#statusViewerOverlay .status-fs-caption {
+  position: absolute;
+  z-index: 11;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-height: 28%;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  background: rgba(5, 10, 12, .58);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  backdrop-filter: blur(14px);
+}
+
+#statusViewerOverlay .status-fs-play-indicator {
+  position: absolute;
+  z-index: 16;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+  background: rgba(5, 10, 12, .56);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.88);
+  transition: opacity .18s ease, transform .18s ease;
+  backdrop-filter: blur(12px);
+}
+
+#statusViewerOverlay .status-fs-play-indicator.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#statusViewerOverlay .status-fs-nav {
+  position: absolute;
+  z-index: 14;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translateY(-50%);
+}
+
+#statusViewerOverlay .status-fs-prev {
+  left: max(10px, calc(50% - var(--sv-stage-width) / 2 - 52px));
+}
+
+#statusViewerOverlay .status-fs-next {
+  right: max(10px, calc(50% - var(--sv-stage-width) / 2 - 52px));
+}
+
+#statusViewerOverlay .status-fs-corner {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+}
+
+#statusViewerOverlay .status-fs-left-top {
+  left: max(10px, calc(50% - var(--sv-stage-width) / 2));
+}
+
+#statusViewerOverlay .status-fs-right-top {
+  right: max(10px, calc(50% - var(--sv-stage-width) / 2));
+}
+
+#statusViewerOverlay .status-fs-bottom-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  width: var(--sv-stage-width);
+  max-width: 460px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  background: rgba(12, 20, 23, .78);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+}
+
+#statusViewerOverlay .status-fs-icon-btn {
+  display: inline-flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: rgba(245, 249, 250, .8);
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+#statusViewerOverlay .status-fs-icon-btn:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+#statusViewerOverlay .status-fs-reply-pill {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 3px 5px 3px 13px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .075);
+}
+
+#statusViewerOverlay .status-fs-reply-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+#statusViewerOverlay .status-fs-reply-input::placeholder {
+  color: rgba(235, 244, 247, .55);
+}
+
+#statusViewerOverlay .status-fs-reply-input:focus,
+#statusViewerOverlay .status-fs-reply-input:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+#statusViewerOverlay .status-fs-rx-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#statusViewerOverlay .status-fs-rx {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 17px;
+  line-height: 1;
+  transition: background .15s ease, transform .15s ease;
+}
+
+#statusViewerOverlay .status-fs-rx:hover {
+  background: rgba(255, 255, 255, .12);
+  transform: translateY(-1px);
+}
+
+#statusViewerOverlay .status-fs-send-btn {
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--sv-green);
+  color: #062016;
+}
+
+#statusViewerOverlay .status-fs-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 13px;
+  text-align: center;
+}
+
+#statusViewerOverlay .status-audio-card {
+  position: relative;
+  flex-direction: column;
+  gap: 15px;
+  background: linear-gradient(145deg, #14513d, #0c342a 65%, #102c28);
+}
+
+#statusViewerOverlay .status-audio-avatar-wrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+#statusViewerOverlay .status-audio-avatar {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .82);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+}
+
+#statusViewerOverlay .status-audio-title {
+  color: rgba(255, 255, 255, .7);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+#statusViewerOverlay .status-audio-name {
+  max-width: 90%;
+  overflow: hidden;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#statusViewerOverlay .status-audio-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: min(84%, 330px);
+  height: 54px;
+  cursor: pointer;
+}
+
+#statusViewerOverlay .status-audio-wave span {
+  flex: 1 1 0;
+  max-width: 5px;
+  height: var(--h, 35%);
+  min-height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .42);
+  transition: height .16s ease, background .16s ease;
+}
+
+#statusViewerOverlay .status-audio-wave span.is-played {
+  background: #fff;
+}
+
+#statusViewerOverlay .status-audio-timer {
+  color: rgba(255, 255, 255, .7);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#statusViewerOverlay .status-audio-play {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+
+#statusViewerOverlay .status-audio-card audio {
+  display: none;
+}
+
+.status-list-item .status-ring,
+.my-status-av-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.status-avatar-preview {
+  position: absolute;
+  z-index: 3;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  overflow: hidden;
+  border: 2px solid var(--bg-surface);
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+  pointer-events: none;
+}
+
+.status-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status-avatar-preview.is-video::after {
+  content: "";
+  font-size: 10px;
+  transform: translateX(1px);
+}
+
+@media (max-width: 760px) {
+  #statusViewerOverlay {
+    gap: 0;
+    padding: 0 0 max(8px, env(safe-area-inset-bottom));
+  }
+
+  #statusViewerOverlay .status-fs-main {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  #statusViewerOverlay .status-fs-stage,
+  #statusViewerOverlay .status-fs-stage.is-landscape {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #statusViewerOverlay .status-fs-corner {
+    top: max(12px, env(safe-area-inset-top));
+    width: 36px;
+    height: 36px;
+  }
+
+  #statusViewerOverlay .status-fs-left-top {
+    left: 12px;
+  }
+
+  #statusViewerOverlay .status-fs-right-top {
+    right: 12px;
+  }
+
+  #statusViewerOverlay .status-fs-nav {
+    display: none !important;
+  }
+
+  #statusViewerOverlay .status-fs-top {
+    padding: max(12px, env(safe-area-inset-top)) 12px 18px;
+  }
+
+  #statusViewerOverlay .status-fs-header {
+    gap: 7px;
+  }
+
+  #statusViewerOverlay .status-fs-avatar {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  #statusViewerOverlay .status-fs-controls {
+    gap: 3px;
+  }
+
+  #statusViewerOverlay .status-fs-controls button {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  #statusViewerOverlay .status-fs-video-time {
+    top: 92px;
+    right: 12px;
+  }
+
+  #statusViewerOverlay .status-fs-bottom-wrap {
+    width: 100%;
+    max-width: none;
+    gap: 5px;
+    padding: 7px 9px max(7px, env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 0;
+    background: rgba(8, 14, 17, .94);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, .2);
+  }
+
+  #statusViewerOverlay .status-fs-icon-btn {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  #statusViewerOverlay .status-fs-reply-pill {
+    min-height: 38px;
+    padding-left: 11px;
+  }
+
+  #statusViewerOverlay .status-fs-rx-group {
+    display: none;
+  }
+
+  #statusViewerOverlay .status-fs-caption {
+    bottom: 12px;
+    max-height: 24%;
+  }
+
+  #statusViewerOverlay .status-text-card {
+    padding: 28px;
+    font-size: clamp(22px, 7vw, 32px);
+  }
+
+  #statusViewerOverlay .status-text-card.is-medium {
+    font-size: clamp(19px, 6vw, 27px);
+  }
+
+  #statusViewerOverlay .status-text-card.is-long {
+    font-size: clamp(16px, 5vw, 22px);
+  }
+}
+
+@media (max-width: 370px) {
+  #statusViewerOverlay .status-fs-author {
+    gap: 7px;
+  }
+
+  #statusViewerOverlay .status-fs-name {
+    max-width: 110px;
+  }
+
+  #statusViewerOverlay .status-fs-counter {
+    font-size: 9px;
+  }
+
+  #statusViewerOverlay .status-fs-icon-btn {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 761px) {
+  #statusViewerOverlay { --sv-stage-width: min(320px, calc((100dvh - 118px) * .5625)); }
+  #statusViewerOverlay .status-fs-stage {
+    width: var(--sv-stage-width);
+    height: calc(100dvh - 118px);
+  }
+
+  #statusViewerOverlay .status-fs-bottom-wrap {
+    width: var(--sv-stage-width);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #statusViewerOverlay *,
+  #statusViewerOverlay *::before,
+  #statusViewerOverlay *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* =====================================================================
+   v2 — Status Viewer ala WhatsApp Web (desktop)
+   - Bingkai besar memenuhi tinggi layar, foto diisi penuh / latar blur
+   - Header menumpuk di atas media (tanpa kotak hitam)
+   - Bar balasan melayang di atas bingkai, tombol bulat di kiri/kanan
+   - Tombol kembali / tutup / navigasi di tepi layar
+   ===================================================================== */
+@media (min-width: 761px) {
+  #statusViewerOverlay {
+    --sv-gap: 14px;
+    --sv-h: calc(100dvh - (var(--sv-gap) * 2));
+    --sv-stage-width: min(calc(var(--sv-h) * .8), calc(100vw - 280px), 780px);
+    --sv-side: 104px; /* lebar grup tombol (2 x 44px + jarak) di sisi bar balasan */
+    gap: 0;
+    padding: var(--sv-gap) 24px;
+  }
+
+  #statusViewerOverlay .status-fs-backdrop {
+    filter: blur(70px) saturate(1.25) brightness(.56);
+  }
+
+  /* Bingkai: ukuran tetap untuk semua jenis status (foto, video, teks, audio) */
+  #statusViewerOverlay .status-fs-stage,
+  #statusViewerOverlay .status-fs-stage.is-landscape {
+    width: var(--sv-stage-width);
+    height: var(--sv-h);
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 18px;
+    background: #0b1114;
+    box-shadow: 0 26px 80px rgba(0, 0, 0, .5);
+  }
+
+  /* Bayangan gelap halus di bawah agar bar balasan tetap terbaca */
+  #statusViewerOverlay .status-fs-stage::after {
+    position: absolute;
+    z-index: 10;
+    inset: auto 0 0;
+    height: 150px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent);
+  }
+
+  /* ---- Header ---- */
+  #statusViewerOverlay .status-fs-top {
+    padding: 14px 18px 56px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .28) 55%, transparent);
+  }
+
+  #statusViewerOverlay .status-progress-bars {
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  #statusViewerOverlay .status-seg {
+    background: rgba(255, 255, 255, .34);
+  }
+
+  #statusViewerOverlay .status-fs-header {
+    min-height: 52px;
+  }
+
+  #statusViewerOverlay .status-fs-author {
+    gap: 12px;
+  }
+
+  #statusViewerOverlay .status-fs-avatar {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    font-size: 16px;
+  }
+
+  #statusViewerOverlay .status-fs-author-meta {
+    gap: 2px;
+  }
+
+  #statusViewerOverlay .status-fs-name {
+    font-size: 17px;
+    font-weight: 600;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+  }
+
+  #statusViewerOverlay .status-fs-counter {
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .16);
+    color: rgba(255, 255, 255, .88);
+    font-size: 11px;
+  }
+
+  #statusViewerOverlay .status-fs-time {
+    color: rgba(255, 255, 255, .85);
+    font-size: 13.5px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+  }
+
+  /* Kontrol jeda / suara / hapus: ikon polos tanpa lingkaran */
+  #statusViewerOverlay .status-fs-controls {
+    gap: 2px;
+  }
+
+  #statusViewerOverlay .status-fs-controls button {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  #statusViewerOverlay .status-fs-controls button:hover {
+    border-color: transparent;
+    background: rgba(255, 255, 255, .16);
+  }
+
+  #statusViewerOverlay .status-fs-controls .ico-sm {
+    width: 22px;
+    height: 22px;
+  }
+
+  #statusViewerOverlay .status-fs-video-time {
+    top: 100px;
+    right: 18px;
+  }
+
+  /* ---- Media: foto isi penuh, sisanya utuh di atas latar blur ---- */
+  #statusViewerOverlay .status-fs-media:not(:empty)::before {
+    position: absolute;
+    z-index: -1;
+    inset: -40px;
+    content: "";
+    background-image: var(--sv-media-bg, none);
+    background-position: center;
+    background-size: cover;
+    filter: blur(36px) saturate(1.2) brightness(.55);
+  }
+
+  #statusViewerOverlay .status-fs-media img,
+  #statusViewerOverlay .status-fs-media video {
+    background: transparent;
+  }
+
+  #statusViewerOverlay .status-fs-media img.is-cover {
+    object-fit: cover;
+  }
+
+  #statusViewerOverlay .status-text-card {
+    font-size: clamp(24px, 2.4vw, 36px);
+  }
+
+  #statusViewerOverlay .status-text-card.is-medium {
+    font-size: clamp(21px, 2.1vw, 30px);
+  }
+
+  #statusViewerOverlay .status-text-card.is-long {
+    font-size: clamp(17px, 1.7vw, 24px);
+  }
+
+  /* Caption naik di atas bar balasan */
+  #statusViewerOverlay .status-fs-caption {
+    right: 20px;
+    bottom: 84px;
+    left: 20px;
+    max-height: 22%;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .42);
+    font-size: 14px;
+  }
+
+  /* ---- Tombol di tepi layar ---- */
+  #statusViewerOverlay .status-fs-corner {
+    top: 20px;
+    width: 46px;
+    height: 46px;
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  #statusViewerOverlay .status-fs-corner:hover {
+    border-color: transparent;
+    background: rgba(255, 255, 255, .14);
+  }
+
+  #statusViewerOverlay .status-fs-corner .ico {
+    width: 26px;
+    height: 26px;
+  }
+
+  #statusViewerOverlay .status-fs-left-top {
+    left: 22px;
+  }
+
+  #statusViewerOverlay .status-fs-right-top {
+    right: 22px;
+  }
+
+  #statusViewerOverlay .status-fs-main {
+    position: relative;
+  }
+
+  #statusViewerOverlay .status-fs-nav {
+    width: 46px;
+    height: 46px;
+    border-color: rgba(255, 255, 255, .1);
+    background: rgba(26, 34, 38, .82);
+  }
+
+  #statusViewerOverlay .status-fs-prev {
+    left: 36px;
+  }
+
+  #statusViewerOverlay .status-fs-next {
+    right: 36px;
+  }
+
+  /* ---- Bar balasan melayang di atas bingkai ---- */
+  #statusViewerOverlay .status-fs-bottom-wrap {
+    position: fixed;
+    z-index: 30;
+    bottom: calc(var(--sv-gap) + 16px);
+    left: 50%;
+    width: calc(var(--sv-stage-width) + (var(--sv-side) * 2));
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: translateX(-50%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  #statusViewerOverlay .status-fs-icon-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 50%;
+    background: rgba(26, 34, 38, .82);
+    color: #fff;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  #statusViewerOverlay .status-fs-icon-btn:hover {
+    background: rgba(255, 255, 255, .2);
+  }
+
+  #statusViewerOverlay .status-fs-icon-btn .ico-sm {
+    width: 22px;
+    height: 22px;
+  }
+
+  #statusViewerOverlay .status-fs-reply-pill {
+    min-height: 48px;
+    padding: 4px 8px 4px 16px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 14px;
+    background: rgba(22, 28, 31, .84);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  }
+
+  #statusViewerOverlay .status-fs-reply-input {
+    height: 38px;
+    font-size: 15px;
+  }
+
+  #statusViewerOverlay .status-fs-rx-group {
+    gap: 2px;
+  }
+
+  #statusViewerOverlay .status-fs-rx {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 21px;
+  }
+
+  #statusViewerOverlay .status-fs-send-btn {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+}
+
+/* Chip musik bawaan WhatsApp pada Status (hanya metadata; audio tidak ikut terkirim) */
+#statusViewerOverlay .status-fs-music {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .4);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.3;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#statusViewerOverlay .status-fs-music.hidden {
+  display: none;
+}
+
+#statusViewerOverlay .status-fs-music svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+#statusViewerOverlay .status-fs-music span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

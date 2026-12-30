@@ -1,0 +1,21 @@
+node_modules/
+auth_info/
+data/
+desktop/lib/
+desktop/webview2-cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Separate third-party bot (proprietary license), not part of WhatsApp Lite
+BOT VITUR MELIMPAH NODE 24/
+
+# catatan internal / AI
+/HANDOFF.md
+/plan.md
+/UI_UX_REDESIGN_PROMPT.md
+/VIEW_ONCE_FIX.md
+/WHATSAPP_WEB_AUDIT.md
+
+# hasil build
+/WhatsAppLite.exe

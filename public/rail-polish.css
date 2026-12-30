@@ -1,0 +1,473 @@
+/* avatar layers */
+.avatar {
+  position: relative;
+  isolation: isolate;
+}
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.avatar-group-fallback {
+  display: grid;
+  place-items: center;
+}
+.avatar-group-fallback svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: rgba(235,245,248,.86);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* account switcher */
+.rail-account-trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 15px;
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+.rail-account-trigger:hover,
+.rail-account-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+.rail-account-current-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.rail-account-current-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rail-account-trigger .rail-account-chevron {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border: 2px solid var(--bg-rail);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.rail-account-trigger .rail-status-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  bottom: auto;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--bg-rail);
+}
+
+.account-switcher-menu {
+  position: fixed;
+  z-index: 3000;
+  display: flex;
+  width: min(300px, calc(100vw - 92px));
+  max-height: calc(100dvh - 24px);
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  box-shadow: 0 18px 52px rgba(0,0,0,.42);
+}
+.account-switcher-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 5px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+.account-switcher-heading span:last-child {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.account-switcher-menu .rail-accounts {
+  display: flex;
+  width: 100%;
+  max-height: min(440px, calc(100dvh - 120px));
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 0;
+  overflow: auto;
+}
+.account-switcher-menu .rail-account {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 62px;
+  grid-template-columns: 42px minmax(0,1fr) 10px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  opacity: 1;
+}
+.account-switcher-menu .rail-account:hover {
+  background: var(--bg-hover);
+}
+.account-switcher-menu .rail-account.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.account-switcher-menu .rail-account-inner {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.account-switcher-menu .rail-account-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rail-account-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.rail-account-meta strong {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rail-account-meta small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-switcher-menu .rail-status-dot {
+  position: static;
+  width: 9px;
+  height: 9px;
+  border: 0;
+}
+.account-switcher-menu .rail-unread {
+  top: 5px;
+  right: 6px;
+  min-width: 17px;
+  height: 17px;
+  border: 2px solid var(--bg-elevated);
+  font-size: 9px;
+}
+.account-switcher-add {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+.account-switcher-add:hover {
+  background: var(--bg-hover);
+}
+.account-switcher-add-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: 9px;
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* status preview */
+.status-list-item {
+  width: 100%;
+  text-align: left;
+}
+.status-list-item.status-item-selected {
+  background: var(--bg-active);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.status-preview-panel {
+  display: flex;
+  width: min(760px,100%);
+  min-height: 0;
+  flex-direction: column;
+  gap: 18px;
+  margin: auto;
+  padding: clamp(20px,4vw,42px);
+}
+.status-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.status-preview-heading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.status-preview-heading strong {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status-preview-heading span,
+.status-preview-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+.status-preview-stage {
+  display: grid;
+  min-height: 240px;
+  max-height: min(58vh,620px);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.05),transparent 60%),
+    var(--bg-surface);
+}
+.status-preview-media {
+  display: block;
+  width: 100%;
+  max-height: min(58vh,620px);
+  object-fit: contain;
+  background: #080d10;
+}
+.status-preview-text {
+  display: grid;
+  width: 100%;
+  min-height: 240px;
+  max-height: min(58vh,620px);
+  place-items: center;
+  padding: 30px;
+  overflow: auto;
+  color: #fff;
+  font-size: clamp(22px,2.2vw,34px);
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.status-preview-audio {
+  display: flex;
+  width: min(440px,90%);
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px;
+  color: var(--text-strong);
+  text-align: center;
+}
+.status-preview-audio audio {
+  width: 100%;
+}
+.status-preview-loading,
+.status-preview-unavailable {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.status-preview-caption {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  white-space: pre-wrap;
+}
+.status-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (min-width: 760px) {
+  html {
+    --rail-width: 76px;
+  }
+  .rail {
+    gap: 5px;
+    padding: 12px 0 10px;
+    overflow-x: hidden;
+  }
+  .rail-top {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+  .rail-brand {
+    margin-bottom: 2px;
+  }
+  .rail-sep {
+    width: 32px;
+    margin: 4px 0;
+  }
+  .rail-nav {
+    flex: 0 1 auto;
+    min-height: 0;
+    gap: 4px;
+    padding: 2px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .rail-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .rail-btn {
+    width: 60px;
+    min-height: 54px;
+    padding: 4px 0;
+    gap: 3px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .rail-ico-pill {
+    width: 42px;
+    height: 30px;
+  }
+  .rail-btn .ico {
+    width: 21px;
+    height: 21px;
+  }
+  .rail-label {
+    display: block;
+    max-width: 60px;
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: 0;
+  }
+  .rail-spacer {
+    min-height: 8px;
+  }
+  .rail-bottom {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+  .rail-profile-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .rail-btn {
+    min-height: 47px;
+    padding: 2px 0;
+  }
+  .rail-label {
+    font-size: 9px;
+    line-height: 11px;
+  }
+}
+
+/* Popup ganti akun: avatar bulat sesuai nomor WhatsApp */
+.account-switcher-menu .rail-account {
+  grid-template-columns: 46px minmax(0, 1fr) 10px;
+  min-height: 66px;
+}
+.account-switcher-menu .rail-account-inner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 14px;
+  letter-spacing: .02em;
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow .16s ease;
+}
+.account-switcher-menu .rail-account-inner img {
+  border-radius: 50%;
+}
+.account-switcher-menu .rail-account.active .rail-account-inner {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.account-switcher-menu .rail-account-meta small {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+/* Rail ringkas: ikon saja */
+@media (min-width: 760px) {
+  html { --rail-width: 64px; }
+  .rail-nav { gap: 2px; }
+  .rail-btn, .rail-nav .rail-btn { width: 44px; min-height: 42px; padding: 0; }
+  .rail-nav .rail-label, .rail-bottom .rail-label { display: none; }
+  .rail-nav .rail-sep { width: 24px; margin: 6px 0; }
+}

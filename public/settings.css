@@ -1,0 +1,28 @@
+/* Pengaturan & profil sendiri */
+#viewSettings .profile-hero { position: relative; gap: 6px; padding: 22px 16px 20px; }
+#viewSettings .profile-avatar-xl { width: 104px; height: 104px; box-shadow: 0 0 0 1px var(--border); }
+#viewSettings .mood-bubble { position: static; transform: none; margin: 0 0 6px; max-width: 100%; padding: 5px 14px; border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--muted); font-size: .8rem; box-shadow: none; }
+#viewSettings .mood-bubble::before, #viewSettings .mood-bubble::after { display: none; }
+#viewSettings .settings-me-name { margin: 6px 0 0; font-size: 1.15rem; font-weight: 600; color: var(--text-strong); text-align: center; overflow-wrap: anywhere; }
+#viewSettings .settings-me-phone { font-size: .85rem; color: var(--muted); user-select: text; }
+
+#viewSettings .settings-nav-list { padding: 10px; gap: 4px; }
+#viewSettings .settings-nav-item { min-height: 62px; padding: 9px 10px; border-radius: 12px; }
+#viewSettings .settings-nav-ico { width: 38px; height: 38px; flex-shrink: 0; justify-content: center; border-radius: 11px; background: var(--bg-elevated); }
+#viewSettings .settings-nav-ico svg { width: 19px; height: 19px; }
+#viewSettings .settings-nav-item.active .settings-nav-ico { background: var(--accent-soft); }
+#viewSettings .settings-nav-text small { line-height: 1.4; }
+
+#viewSettings #setTabAccount, #viewSettings #setTabPrivacy { padding: 0; border: 0; background: none; box-shadow: none; margin-inline: auto; width: 100%; max-width: 640px; }
+#viewSettings #setTabAppearance { border-radius: 16px; padding: 22px; }
+#viewSettings #setTabAppearance > div + div { padding-top: 16px; border-top: 1px solid var(--border); }
+#viewSettings .set-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-surface); }
+#viewSettings .set-card > .profile-field-block:first-child { padding-top: 0; }
+#viewSettings .set-card > .profile-field-block:last-child { padding-bottom: 0; }
+#viewSettings .edit-profile-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; }
+#viewSettings .profile-avatar-edit-btn { width: 128px; height: 128px; }
+#viewSettings #setTabPrivacy .stack-12 { gap: 0; }
+#viewSettings #setTabPrivacy .stack-12 > .row-between { gap: 16px; padding: 12px 0; }
+#viewSettings #setTabPrivacy .stack-12 > .row-between + .row-between { border-top: 1px solid var(--border); }
+#viewSettings #setTabPrivacy .stack-12 > .row-between:first-child { padding-top: 0; }
+#viewSettings #setTabPrivacy .stack-12 > .row-between:last-child { padding-bottom: 0; }

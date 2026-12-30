@@ -1,0 +1,3 @@
+/* Deprecated: all styles consolidated into public/style.css.
+   This file is intentionally empty to prevent duplicate :root overrides
+   and avoid 404 responses until <link href="minimal.css"> is removed from public/index.html. */
